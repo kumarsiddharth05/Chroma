@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Calibration Surround: Daylight Archival Paper (zero chroma tint) */
+    --bg-canvas: #f4f4f2;
+    --bg-surface: #ffffff;
+    --bg-subtle: #ebebea;
+    --border-hairline: #ddddda;
+    --border-strong: #c2c2bd;
+    --ink-primary: #141413;
+    --ink-secondary: #52524e;
+    --ink-muted: #71716b;
+    --accent-ink: #141413;
+    --accent-fg: #ffffff;
+  }
+
+  /* Munsell N5 Neutral Gray Calibration Surround (ISO 3664 reference) */
+  :root[data-surround="n5"] {
+    --bg-canvas: #777777;
+    --bg-surface: #828282;
+    --bg-subtle: #6b6b6b;
+    --border-hairline: #5d5d5d;
+    --border-strong: #474747;
+    --ink-primary: #fafafa;
+    --ink-secondary: #e4e4e2;
+    --ink-muted: #d0d0cc;
+    --accent-ink: #141413;
+    --accent-fg: #ffffff;
+  }
+
+  /* Darkroom Calibration Surround */
+  :root[data-surround="darkroom"],
+  .dark {
+    --bg-canvas: #141415;
+    --bg-surface: #1c1c1e;
+    --bg-subtle: #252528;
+    --border-hairline: #2e2e32;
+    --border-strong: #434349;
+    --ink-primary: #f2f2ef;
+    --ink-secondary: #b8b8b2;
+    --ink-muted: #8c8c86;
+    --accent-ink: #f2f2ef;
+    --accent-fg: #141415;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom range slider aligned with Braun/Rams instrumentation */
+input[type="range"].chroma-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].chroma-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--ink-primary);
+  border: 2px solid var(--bg-surface);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+input[type="range"].chroma-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--ink-primary);
+  border: 2px solid var(--bg-surface);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

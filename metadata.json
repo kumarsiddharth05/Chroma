@@ -1,0 +1,8 @@
+{
+  "name": "Chroma — Colour Intelligence & Visual Exploration",
+  "description": "A conversational colour theory laboratory uniting perceptual colourimetry, optical experiments, image analysis, and applied design previews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
