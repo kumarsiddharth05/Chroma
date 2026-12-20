@@ -113,3 +113,78 @@ input[type="range"].chroma-slider::-moz-range-thumb {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Compact touch layout. Keep desktop sizing and browser zoom intact. */
+@media (max-width: 767px) {
+  body, #root > .min-h-screen { min-height: 100dvh; }
+  html { scroll-padding-block: 4rem 6rem; }
+  header > .max-w-6xl { gap: .5rem; }
+  header button, main form button { min-height: 44px; }
+  button[aria-label="Toggle navigation menu"], main form button {
+    min-width: 44px;
+    display: inline-grid;
+    place-items: center;
+  }
+  header > .overflow-x-auto {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem;
+  }
+  header + div > .max-w-6xl { gap: .375rem; justify-content: center; text-align: center; }
+  [aria-label="Viewing surround calibration"] { width: 100%; max-width: 24rem; }
+  [aria-label="Viewing surround calibration"] button { flex: 1; padding-inline: .25rem; min-height: 36px; }
+  main > div { width: 100%; }
+  main :is(.grid, .flex) > * { min-width: 0; }
+  main { overflow-wrap: anywhere; }
+  main :is(canvas, img, video, svg) { max-width: 100%; }
+  main pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  main .flex.overflow-x-auto, main section > div:first-child > .flex {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  main .flex.overflow-x-auto > button { flex: 1 1 auto; }
+  main section > div:first-child .truncate { white-space: normal; }
+  main button:not(.absolute):not(.rounded-full) { min-height: 36px; }
+  main input:is([type=text], [type=number]), #chroma-prompt { font-size: 16px; }
+  main .sticky.bottom-0 { padding-block: .5rem max(.5rem, env(safe-area-inset-bottom)); }
+  #chroma-prompt { width: 0; min-width: 0; max-height: min(8rem, 28dvh); }
+  main form button[aria-label] { min-height: 44px; }
+  main .justify-center.py-10 { padding-block: 1.25rem; }
+  main h1.text-3xl { font-size: clamp(1.4rem, 6.6vw, 1.875rem); }
+  main button.group.items-baseline {
+    flex-direction: column;
+    gap: .2rem;
+    margin: 0;
+    padding: .65rem 0;
+  }
+  main button.group.items-baseline > span:first-child { font-size: 1rem; }
+}
+@media (max-width: 480px) {
+  main section > .p-4, main section > .px-4 { padding-inline: .625rem; }
+  main .flex.justify-between:not(button) { flex-wrap: wrap; }
+  main .whitespace-nowrap { white-space: normal; }
+  main section .text-5xl { font-size: 2rem; }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  header.sticky { position: static; }
+}
+@media (max-width: 767px) {
+  #chroma-prompt { field-sizing: content; min-height: 44px; line-height: 1.35; }
+  #chroma-prompt:placeholder-shown { min-height: 5.1rem; }
+  main .h-24.w-full > .group {
+    padding: .25rem 0;
+    align-items: center;
+    overflow: hidden;
+  }
+  main .h-24.w-full > .group button {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    width: 36px;
+    height: 4rem;
+    text-align: center;
+  }
+  main .grid > div:has(input[type=color]) .truncate { white-space: normal; }
+}
+@media (min-width: 390px) and (max-width: 767px) {
+  #chroma-prompt:placeholder-shown { min-height: 4rem; }
+}
