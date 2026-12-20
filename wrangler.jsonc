@@ -1,0 +1,15 @@
+{
+  "name": "chroma",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "ratelimits": [
+    { "name": "CHAT_LIMIT", "namespace_id": "60423", "simple": { "limit": 10, "period": 60 } }
+  ]
+}
+
